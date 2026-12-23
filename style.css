@@ -1,0 +1,51 @@
+/* Mana Canteen - simple light theme */
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #fff8f0; color: #333; line-height: 1.6; }
+header { background: #ff7b54; color: white; text-align: center; padding: 20px 10px; }
+header h1 { margin: 0; }
+nav { margin-top: 12px; }
+nav a { color: white; text-decoration: none; margin: 4px 8px; display: inline-block; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 900px; margin: auto; padding: 15px; }
+section { background: white; padding: 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+h2 { color: #e65100; margin-top: 0; }
+button { background: #ff7b54; color: white; border: none; padding: 10px 16px; margin: 5px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+button:hover { background: #e65100; }
+button:active { transform: scale(.97); } /* mousedown effect */
+input, select { padding: 9px; margin: 6px; border: 1px solid #ccc; border-radius: 8px; }
+input:focus, select:focus { outline: 2px solid #ff7b54; background: #fff3e0; } /* focus event */
+label { display: block; margin: 8px 0; }
+pre { background: #f4f4f4; padding: 12px; border-radius: 8px; overflow-x: auto; }
+.output { background: #fff3e0; padding: 12px; border-radius: 8px; min-height: 24px; }
+#mouseBox { background: #ffe0b2; padding: 30px; text-align: center; border-radius: 12px; cursor: pointer; user-select: none; }
+#mouseBox.highlight { background: #ffb74d; } /* mouseover highlight */
+.food-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+.food-card { border: 1px solid #ffe0b2; border-radius: 12px; padding: 15px; text-align: center; transition: .2s; }
+.food-card:hover, .food-card.highlight { background: #fff3e0; transform: translateY(-3px); }
+.food-card .emoji { font-size: 40px; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: center; }
+.qty-btn { padding: 4px 10px; }
+#bill { text-align: right; }
+footer { text-align: center; padding: 20px; color: #777; }
+#topBtn { display: none; position: fixed; right: 20px; bottom: 20px; border-radius: 50%; width: 55px; height: 55px; }
+
+/* Shopping-app food cards */
+.hint{background:#fff3e0;padding:10px;border-radius:8px}
+.food-list{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.food-card{padding:0;overflow:hidden;text-align:left;cursor:pointer;background:white}
+.food-card img{width:100%;height:150px;object-fit:cover;display:block}
+.food-card .info{padding:12px}
+.food-card h3{margin:4px 0}
+.badge{background:#2e7d32;color:white;padding:2px 8px;border-radius:12px;font-size:12px}
+.badge.nonveg{background:#c62828}
+.rating{color:#f9a825;font-weight:bold}
+.price{font-size:18px;font-weight:bold;color:#e65100}
+.food-card button{width:100%;margin:6px 0 0}
+.food-card .details-btn{background:white;color:#e65100;border:1px solid #ff7b54}
+/* Details modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{background:white;max-width:420px;width:100%;border-radius:16px;padding:18px;position:relative;max-height:92vh;overflow:auto;text-align:center}
+.modal-box img{width:100%;height:230px;object-fit:cover;border-radius:12px}
+.close-btn{position:absolute;right:10px;top:10px;border-radius:50%;width:38px;height:38px;padding:0;z-index:2}
