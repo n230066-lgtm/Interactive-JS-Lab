@@ -8,13 +8,13 @@ let cart = [];
 let activeCategory = "All";
 let toastTimer;
 
-// Food catalogue. Prices are sample campus-canteen prices in Indian rupees.
+// Food catalogue.
 const foodItems = [
-  {id:1,name:"Idli (2 pcs)",category:"Tiffins",price:35,description:"Soft steamed idlis with chutney and sambar.",image:"https://images.unsplash.com/photo-1589301760014-d929f3979DBC?auto=format&fit=crop&w=700&q=80"},
-  {id:2,name:"Puri (2 pcs)",category:"Tiffins",price:45,description:"Fluffy puris served with potato masala.",image:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=700&q=80"},
-  {id:3,name:"Plain Dosa",category:"Tiffins",price:50,description:"Crispy golden dosa with chutney and sambar.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
-  {id:4,name:"Masala Dosa",category:"Tiffins",price:65,description:"Golden dosa filled with spiced potato masala.",image:"https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=700&q=80"},
-  {id:5,name:"Onion Dosa",category:"Tiffins",price:60,description:"Crisp dosa topped with onions and herbs.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
+  {id:1,name:"Idli (2 pcs)",category:"Tiffins",price:30,description:"Soft steamed idlis with chutney and sambar.",image:"https://unsplash.com/photos/a-green-tray-topped-with-different-types-of-food-lY2m5lxJrmQ"},
+  {id:2,name:"Puri (2 pcs)",category:"Tiffins",price:40,description:"Fluffy puris served with potato masala.",image:"https://unsplash.com/photos/a-white-plate-topped-with-food-on-top-of-a-wooden-table-hqRBbhRgfJo"},
+  {id:3,name:"Plain Dosa",category:"Tiffins",price:30,description:"Crispy golden dosa with chutney and sambar.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
+  {id:4,name:"Masala Dosa",category:"Tiffins",price:50,description:"Golden dosa filled with spiced potato masala.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
+  {id:5,name:"Onion Dosa",category:"Tiffins",price:50,description:"Crisp dosa filled with onions.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
   {id:6,name:"Veg Fried Rice",category:"Fast Food",price:80,description:"Wok-tossed rice with fresh vegetables.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80"},
   {id:7,name:"Veg Burger",category:"Fast Food",price:75,description:"A veggie patty, crisp lettuce and house sauce.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
   {id:8,name:"Chicken Biryani",category:"Fast Food",price:150,description:"Fragrant rice with flavourful chicken masala.",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=80"},
@@ -22,11 +22,11 @@ const foodItems = [
   {id:10,name:"Chocolate Brownie",category:"Desserts",price:60,description:"Rich chocolate brownie, soft in the centre.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"},
   {id:11,name:"Vanilla Ice Cream",category:"Desserts",price:45,description:"Creamy vanilla ice cream scoop.",image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"},
   {id:12,name:"Chocolate Cake",category:"Desserts",price:75,description:"Moist chocolate cake with a smooth ganache.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"},
-  {id:13,name:"Gulab Jamun (2 pcs)",category:"Desserts",price:40,description:"Warm syrup-soaked Indian sweet dumplings.",image:"https://images.unsplash.com/photo-1666190092159-3e9a7f6c2c8b?auto=format&fit=crop&w=700&q=80"},
+  {id:13,name:"Gulab Jamun (2 pcs)",category:"Desserts",price:30,description:"Warm syrup-soaked Indian sweet dumplings.",image:"https://images.unsplash.com/photo-1666190092159-3e9a7f6c2c8b?auto=format&fit=crop&w=700&q=80"},
   {id:14,name:"French Fries",category:"Snacks",price:50,description:"Crispy salted potato fries.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"},
   {id:15,name:"Samosa (2 pcs)",category:"Snacks",price:30,description:"Crispy pastry filled with spiced potato.",image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"},
-  {id:16,name:"Veg Puff",category:"Snacks",price:25,description:"Flaky baked puff with savoury vegetable filling.",image:"https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=80"},
-  {id:17,name:"Fresh Lime Soda",category:"Snacks",price:35,description:"Refreshing lime drink, sweet or salted.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=700&q=80"}
+  {id:16,name:"Veg Puff",category:"Snacks",price:25,description:"Flaky baked puff with savoury vegetable filling.",image:"https://unsplash.com/photos/a-black-plate-topped-with-pastries-on-top-of-a-table-5C0ev9m9lbo"},
+  {id:17,name:"Fresh Lime Soda",category:"Snacks",price:35,description:"Refreshing lime drink, sweet or salted.",image:"https://unsplash.com/photos/clear-drinking-glass-with-ice-and-lemon-mZT5bMpmDGQ"}
 ];
 
 const money = amount => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(amount);
@@ -40,23 +40,16 @@ function showToast(message){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>toast.classList.remove("show"),2600);
 }
-
-// Function declaration: reusable subtotal calculation.
 function calculateItemSubtotal(price, quantity){
   return price * quantity;
 }
-
-// Function without parameters and without an explicit return value.
 function welcomeStudent(){
   console.log("Welcome to Campus Canteen!");
 }
-
-// Function expression: GST calculation.
 const calculateGST = function(amount){
   return amount * GST_RATE;
 };
 
-// Arrow function: discount calculation.
 const calculateDiscount = amount => amount * DISCOUNT_RATE;
 
 // Anonymous function is used below as an event callback.
